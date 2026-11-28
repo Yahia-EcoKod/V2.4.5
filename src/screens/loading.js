@@ -9,6 +9,7 @@ export function createLoadingScreen() {
     <div class="bar"><div class="barFill" id="barFill"></div></div>
   `, 'solid sky');
   s.show();
+  document.getElementById('boot')?.remove();   // убираем статичную заставку из index.html
 
   return {
     setProgress(p) {

@@ -37,6 +37,17 @@
   </div>
   <div id="debug"></div>
 </div>
+<script>
+  // Убираем заставку #boot, как только игра создаст свой первый экран (экран загрузки).
+  // Это страховка: работает, даже если loading.js не обновлён.
+  (function () {
+    var ui = document.getElementById('ui'), boot = document.getElementById('boot');
+    if (!ui || !boot) return;
+    new MutationObserver(function (_, obs) {
+      if (ui.children.length > 1) { boot.remove(); obs.disconnect(); }
+    }).observe(ui, { childList: true });
+  })();
+</script>
 <script type="module" src="src/main.js"></script>
 <script>
   // Нужно, чтобы Chrome предложил «Установить приложение» (без значка Chrome на иконке)
