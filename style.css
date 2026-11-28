@@ -15,7 +15,9 @@
 
 html, body {
   margin: 0; padding: 0; width: 100%; height: 100%;
-  overflow: hidden; background: #174C35;
+  overflow: hidden;
+  /* Фон за игровым окном (виден на ноутбуке по бокам). Картинка: assets/background/eco-bg.jpg; цвет - запасной, пока она грузится */
+  background: #0F7A3C url("assets/background/eco-bg.jpg") center / cover no-repeat;
   touch-action: none; overscroll-behavior: none;
   -webkit-user-select: none; user-select: none;
   -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
@@ -24,7 +26,10 @@ html, body {
   color: #fff;
 }
 /* Игровое окно: по центру, на телефоне во весь экран */
-#frame { position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; background: #BFE6FB; overflow: hidden; }
+#frame { position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; background: #BFE6FB; overflow: hidden;
+  /* Ширина «как у телефона» задана сразу в CSS (0.62 = MAX_FRAME_ASPECT из config.js), чтобы окно не прыгало, пока грузится JS */
+  width: min(100vw, calc(100vh * 0.62));
+  width: min(100vw, calc(100dvh * 0.62)); }
 #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #ui { position: absolute; inset: 0; pointer-events: none; }
 #debug {
